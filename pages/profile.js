@@ -6,6 +6,11 @@ import Navbar from '../components/Navbar';
 
 const API = process.env.NEXT_PUBLIC_API_URL;
 
+function getToken() {
+  if (typeof window === 'undefined') return null;
+  return localStorage.getItem('token');
+}
+
 function formatDuration(start, end) {
   if (!start) return '—';
   const ms = (end ? new Date(end) : new Date()) - new Date(start);
@@ -26,11 +31,7 @@ export default function ProfilePage() {
   const [transactions, setTransactions] = useState([]);
   const [streams, setStreams] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState('overview');
-
-  function getToken() {
-    return typeof window !== 'undefined' ? localStorage.getItem('token') : null;
-  }
+  const [tab, setTab] = useState('overview'); // 'overview' | 'transactions' | 'streams'
 
   useEffect(() => {
     if (!user) { router.push('/login'); return; }
@@ -39,14 +40,14 @@ export default function ProfilePage() {
 
   async function fetchData() {
     setLoading(true);
-    const token = getToken();
+    const tok = getToken();
     try {
       const [txRes, stRes] = await Promise.all([
         fetch(`${API}/api/profile/transactions`, {
-          headers: { Authorization: `Bearer ${token}` }
+          headers: { Authorization: `Bearer ${tok}` }
         }),
         fetch(`${API}/api/profile/streams`, {
-          headers: { Authorization: `Bearer ${token}` }
+          headers: { Authorization: `Bearer ${tok}` }
         }),
       ]);
       const txData = await txRes.json();
@@ -96,138 +97,118 @@ export default function ProfilePage() {
     <div>
       <Navbar />
       <div className="container" style={{ maxWidth: 720 }}>
-
-        {/* Header profilo */}
+        {/* HEADER PROFILO */}
         <div style={{
-          background: '#0e0e13',
-          border: '1px solid #2a2a3f',
-          borderRadius: 12,
-          padding: '1.5rem',
-          marginBottom: '1.5rem',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '1.5rem',
-          flexWrap: 'wrap'
+          background: '#0e0e13', border: '1px solid #2a2a3f',
+          borderRadius: 12, padding: '1.5rem', marginBottom: '1.5rem',
+          display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap'
         }}>
           <div style={{
-            width: 64, height: 64, borderRadius: '50%',
-            background: 'linear-gradient(135deg, #6a3de8, #a78bfa)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: 26, fontWeight: 700, color: '#fff', flexShrink: 0
+            width: 72, height: 72, borderRadius: '50%',
+            background: '#1a1a2e', display: 'flex', alignItems: 'center',
+            justifyContent: 'center', fontSize: 32, flexShrink: 0,
+            overflow: 'hidden'
           }}>
-            {user.username[0].toUpperCase()}
+            {user.avatar_url
+              ? <img src={user.avatar_url} alt="avatar" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              : '👤'}
           </div>
-          <div style={{ flex: 1 }}>
-            <h2 style={{ margin: 0, fontSize: 20 }}>@{user.username}</h2>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <h2 style={{ margin: 0, fontSize: 20 }}>{user.username}</h2>
             <p style={{ margin: '4px 0 0', fontSize: 13, color: '#666' }}>{user.email}</p>
-            {user.role === 'admin' && (
-              <span style={{
-                display: 'inline-block', marginTop: 6,
-                background: '#3a1a6e', color: '#a78bfa',
-                fontSize: 11, fontWeight: 600, padding: '2px 8px',
-                borderRadius: 4, textTransform: 'uppercase'
-              }}>Admin</span>
-            )}
           </div>
           <div style={{ textAlign: 'right' }}>
-            <p style={{ margin: 0, fontSize: 24, fontWeight: 700, color: '#ffd54f' }}>
-              {balance} 🪙
+            <p style={{ margin: 0, fontSize: 13, color: '#888' }}>Saldo</p>
+            <p style={{ margin: 0, fontSize: 22, fontWeight: 700, color: '#a78bfa' }}>
+              🪙 {balance ?? 0}
             </p>
-            <p style={{ margin: '4px 0 0', fontSize: 12, color: '#666' }}>token disponibili</p>
-            <a href="/tokens" style={{
-              display: 'inline-block', marginTop: 8,
-              background: '#6a3de8', color: '#fff',
-              fontSize: 12, padding: '4px 12px', borderRadius: 6,
-              textDecoration: 'none'
-            }}>+ Acquista token</a>
           </div>
         </div>
 
-        {/* Statistiche rapide */}
-        <div style={{ display: 'flex', gap: 12, marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-          {[
-            { label: 'Stream effettuati', value: totalStreams, color: '#4fc3f7' },
-            { label: 'Tip ricevute', value: `${totalTipsReceived} 🪙`, color: '#4caf50' },
-            { label: 'Tip inviate', value: `${totalTipsSent} 🪙`, color: '#e74c3c' },
-          ].map(s => (
-            <div key={s.label} style={{
-              flex: 1, minWidth: 140,
-              background: '#0e0e13', border: '1px solid #2a2a3f',
-              borderRadius: 10, padding: '1rem'
-            }}>
-              <p style={{ margin: 0, fontSize: 11, color: '#555', textTransform: 'uppercase', letterSpacing: 1 }}>{s.label}</p>
-              <p style={{ margin: '6px 0 0', fontSize: 20, fontWeight: 700, color: s.color }}>{s.value}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Tab */}
-        <div style={{ borderBottom: '1px solid #2a2a3f', marginBottom: '1rem', display: 'flex' }}>
+        {/* TABS */}
+        <div style={{
+          display: 'flex', borderBottom: '1px solid #2a2a3f',
+          marginBottom: '1.2rem', gap: 0
+        }}>
           <button style={tabStyle('overview')} onClick={() => setTab('overview')}>Panoramica</button>
           <button style={tabStyle('transactions')} onClick={() => setTab('transactions')}>Transazioni</button>
           <button style={tabStyle('streams')} onClick={() => setTab('streams')}>I miei stream</button>
         </div>
 
         {loading ? (
-          <p style={{ color: '#666', fontSize: 13 }}>Caricamento...</p>
+          <p style={{ color: '#555', fontSize: 13 }}>Caricamento...</p>
         ) : (
           <>
             {/* TAB PANORAMICA */}
             {tab === 'overview' && (
               <div>
-                <h3 style={{ fontSize: 14, color: '#888', marginBottom: '0.75rem' }}>Ultime transazioni</h3>
-                {transactions.slice(0, 5).length === 0 ? (
-                  <p style={{ color: '#555', fontSize: 13 }}>Nessuna transazione ancora.</p>
-                ) : transactions.slice(0, 5).map(t => {
-                  const { label, color } = typeLabel(t.type);
-                  const positive = Number(t.amount) > 0;
-                  return (
-                    <div key={t.id} style={{
-                      display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                      padding: '10px 0', borderBottom: '1px solid #1a1a1f'
+                {/* Stat card */}
+                <div style={{
+                  display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))',
+                  gap: '1rem', marginBottom: '1.5rem'
+                }}>
+                  {[
+                    { label: 'Token ricevuti', value: `🪙 ${totalTipsReceived}`, color: '#4caf50' },
+                    { label: 'Token inviati', value: `🪙 ${totalTipsSent}`, color: '#e74c3c' },
+                    { label: 'Stream effettuati', value: `🎥 ${totalStreams}`, color: '#a78bfa' },
+                  ].map(stat => (
+                    <div key={stat.label} style={{
+                      background: '#0e0e13', border: '1px solid #2a2a3f',
+                      borderRadius: 10, padding: '1rem', textAlign: 'center'
                     }}>
-                      <div>
-                        <p style={{ margin: 0, fontSize: 13, color: '#ccc' }}>{t.description || label}</p>
-                        <p style={{ margin: '2px 0 0', fontSize: 11, color: '#555' }}>
-                          {new Date(t.created_at).toLocaleString('it-IT')}
-                        </p>
-                      </div>
-                      <span style={{ fontWeight: 700, color: positive ? '#4caf50' : '#e74c3c', fontSize: 14 }}>
-                        {positive ? '+' : ''}{t.amount} 🪙
-                      </span>
+                      <p style={{ margin: 0, fontSize: 22, fontWeight: 700, color: stat.color }}>{stat.value}</p>
+                      <p style={{ margin: '4px 0 0', fontSize: 12, color: '#666' }}>{stat.label}</p>
                     </div>
-                  );
-                })}
-                {transactions.length > 5 && (
-                  <button onClick={() => setTab('transactions')} style={{
-                    background: 'transparent', border: 'none', color: '#a78bfa',
-                    fontSize: 13, cursor: 'pointer', marginTop: 8
-                  }}>
-                    Vedi tutte ({transactions.length}) →
-                  </button>
-                )}
+                  ))}
+                </div>
 
-                <h3 style={{ fontSize: 14, color: '#888', margin: '1.5rem 0 0.75rem' }}>Ultimi stream</h3>
+                {/* Ultimi stream */}
+                <h3 style={{ fontSize: 14, color: '#888', marginBottom: '0.6rem' }}>Ultimi stream</h3>
                 {streams.slice(0, 3).length === 0 ? (
-                  <p style={{ color: '#555', fontSize: 13 }}>Non hai ancora fatto stream.</p>
+                  <p style={{ color: '#444', fontSize: 13 }}>Nessuno stream ancora.</p>
                 ) : streams.slice(0, 3).map(s => (
                   <div key={s.id} style={{
-                    display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                    padding: '10px 0', borderBottom: '1px solid #1a1a1f'
+                    background: '#0e0e13', border: '1px solid #2a2a3f',
+                    borderRadius: 8, padding: '0.75rem 1rem', marginBottom: '0.5rem',
+                    display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8
                   }}>
                     <div>
-                      <p style={{ margin: 0, fontSize: 13, color: '#ccc' }}>{s.title}</p>
+                      <p style={{ margin: 0, fontSize: 13, fontWeight: 500 }}>{s.title}</p>
                       <p style={{ margin: '2px 0 0', fontSize: 11, color: '#555' }}>
                         {new Date(s.created_at).toLocaleDateString('it-IT')}
                         {s.category && <span style={{ color: '#6a3de8', marginLeft: 8 }}>{s.category}</span>}
                       </p>
                     </div>
                     {s.is_live
-                      ? <span style={{ color: '#e53935', fontSize: 12, fontWeight: 600 }}>● LIVE</span>
-                      : <span style={{ color: '#555', fontSize: 12 }}>{formatDuration(s.created_at, s.ended_at)}</span>
-                    }
+                      ? <span style={{ color: '#e53935', fontSize: 12, fontWeight: 600 }}>● LIVE ora</span>
+                      : <span style={{ color: '#444', fontSize: 12 }}>Terminato</span>}
                   </div>
                 ))}
+
+                {/* Ultime transazioni */}
+                <h3 style={{ fontSize: 14, color: '#888', margin: '1.2rem 0 0.6rem' }}>Ultime transazioni</h3>
+                {transactions.slice(0, 5).length === 0 ? (
+                  <p style={{ color: '#444', fontSize: 13 }}>Nessuna transazione.</p>
+                ) : transactions.slice(0, 5).map(t => {
+                  const tl = typeLabel(t.type);
+                  return (
+                    <div key={t.id} style={{
+                      background: '#0e0e13', border: '1px solid #2a2a3f',
+                      borderRadius: 8, padding: '0.75rem 1rem', marginBottom: '0.5rem',
+                      display: 'flex', justifyContent: 'space-between', alignItems: 'center'
+                    }}>
+                      <div>
+                        <span style={{ fontSize: 12, color: tl.color, fontWeight: 600 }}>{tl.label}</span>
+                        <p style={{ margin: '2px 0 0', fontSize: 11, color: '#555' }}>
+                          {new Date(t.created_at).toLocaleString('it-IT')}
+                        </p>
+                      </div>
+                      <span style={{ fontSize: 14, fontWeight: 600, color: Number(t.amount) >= 0 ? '#4caf50' : '#e74c3c' }}>
+                        {Number(t.amount) >= 0 ? '+' : ''}{t.amount} 🪙
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             )}
 
@@ -235,26 +216,24 @@ export default function ProfilePage() {
             {tab === 'transactions' && (
               <div>
                 {transactions.length === 0 ? (
-                  <p style={{ color: '#555', fontSize: 13 }}>Nessuna transazione ancora.</p>
+                  <p style={{ color: '#555', fontSize: 13 }}>Nessuna transazione.</p>
                 ) : transactions.map(t => {
-                  const { label, color } = typeLabel(t.type);
-                  const positive = Number(t.amount) > 0;
+                  const tl = typeLabel(t.type);
                   return (
                     <div key={t.id} style={{
-                      display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                      padding: '10px 0', borderBottom: '1px solid #1a1a1f'
+                      background: '#0e0e13', border: '1px solid #2a2a3f',
+                      borderRadius: 8, padding: '0.9rem 1rem', marginBottom: '0.6rem',
+                      display: 'flex', justifyContent: 'space-between', alignItems: 'center'
                     }}>
                       <div>
-                        <p style={{ margin: 0, fontSize: 13, color: '#ccc' }}>{t.description || label}</p>
-                        <p style={{ margin: '2px 0 0', fontSize: 11 }}>
-                          <span style={{ color, fontSize: 11 }}>{label}</span>
-                          <span style={{ color: '#555', marginLeft: 8 }}>
-                            {new Date(t.created_at).toLocaleString('it-IT')}
-                          </span>
+                        <span style={{ fontSize: 13, color: tl.color, fontWeight: 600 }}>{tl.label}</span>
+                        {t.note && <p style={{ margin: '2px 0 0', fontSize: 12, color: '#666' }}>{t.note}</p>}
+                        <p style={{ margin: '3px 0 0', fontSize: 11, color: '#444' }}>
+                          {new Date(t.created_at).toLocaleString('it-IT')}
                         </p>
                       </div>
-                      <span style={{ fontWeight: 700, color: positive ? '#4caf50' : '#e74c3c', fontSize: 14 }}>
-                        {positive ? '+' : ''}{t.amount} 🪙
+                      <span style={{ fontSize: 15, fontWeight: 700, color: Number(t.amount) >= 0 ? '#4caf50' : '#e74c3c' }}>
+                        {Number(t.amount) >= 0 ? '+' : ''}{t.amount} 🪙
                       </span>
                     </div>
                   );
@@ -265,10 +244,23 @@ export default function ProfilePage() {
             {/* TAB STREAM */}
             {tab === 'streams' && (
               <div>
-                {/* Conteggio totale */}
-                <p style={{ fontSize: 13, color: '#666', marginBottom: '1rem' }}>
-                  {streams.length === 0 ? 'Nessuno stream ancora.' : `${streams.length} stream totali`}
-                </p>
+                {/* Contatore totale */}
+                <div style={{
+                  background: '#0e0e13', border: '1px solid #2a2a3f',
+                  borderRadius: 10, padding: '0.9rem 1.2rem',
+                  marginBottom: '1rem',
+                  display: 'flex', alignItems: 'center', gap: 12
+                }}>
+                  <span style={{ fontSize: 28 }}>🎥</span>
+                  <div>
+                    <p style={{ margin: 0, fontSize: 20, fontWeight: 700, color: '#a78bfa' }}>
+                      {totalStreams} stream
+                    </p>
+                    <p style={{ margin: 0, fontSize: 12, color: '#666' }}>
+                      {totalStreams === 0 ? 'Nessuno stream ancora' : 'totali effettuati'}
+                    </p>
+                  </div>
+                </div>
 
                 {streams.length === 0 ? (
                   <div style={{ textAlign: 'center', padding: '2rem' }}>
@@ -280,36 +272,31 @@ export default function ProfilePage() {
                     background: '#0e0e13', border: '1px solid #2a2a3f',
                     borderRadius: 8, padding: '0.9rem 1rem',
                     marginBottom: '0.6rem',
-                    display: 'flex', justifyContent: 'space-between',
-                    alignItems: 'center', flexWrap: 'wrap', gap: 8
+                    display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8
                   }}>
                     <div>
                       <p style={{ margin: 0, fontSize: 14, fontWeight: 500 }}>{s.title}</p>
-                      <p style={{ margin: '4px 0 0', fontSize: 12, color: '#555' }}>
-                        📅 {new Date(s.created_at).toLocaleDateString('it-IT', {
-                          day: '2-digit', month: 'long', year: 'numeric'
-                        })}
-                        {' '}
-                        🕐 {new Date(s.created_at).toLocaleTimeString('it-IT', {
+                      <p style={{ margin: '3px 0 0', fontSize: 12, color: '#555' }}>
+                        📅 {new Date(s.created_at).toLocaleString('it-IT', {
+                          day: '2-digit', month: '2-digit', year: 'numeric',
                           hour: '2-digit', minute: '2-digit'
                         })}
-                        {s.category && (
-                          <span style={{ color: '#6a3de8', marginLeft: 10 }}>{s.category}</span>
-                        )}
+                        {s.category && <span style={{ color: '#6a3de8', marginLeft: 8 }}>{s.category}</span>}
                       </p>
                     </div>
-                    <div style={{ textAlign: 'right' }}>
-                      {s.is_live ? (
-                        <span style={{ color: '#e53935', fontSize: 12, fontWeight: 600 }}>● LIVE ora</span>
-                      ) : (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      {!s.is_live && (
                         <span style={{
                           background: '#1a1a2e', border: '1px solid #2a2a3f',
                           borderRadius: 6, padding: '3px 10px',
-                          fontSize: 12, color: '#888'
+                          fontSize: 12, color: '#a78bfa'
                         }}>
                           ⏱ {formatDuration(s.created_at, s.ended_at)}
                         </span>
                       )}
+                      {s.is_live
+                        ? <span style={{ color: '#e53935', fontSize: 12, fontWeight: 600 }}>● LIVE ora</span>
+                        : <span style={{ color: '#444', fontSize: 12 }}>Terminato</span>}
                     </div>
                   </div>
                 ))}
