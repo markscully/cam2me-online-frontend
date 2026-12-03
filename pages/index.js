@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import Navbar from '../components/Navbar';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
@@ -12,13 +13,19 @@ function HomePage() {
   const [category, setCategory] = useState('Tutti');
   const [search, setSearch] = useState('');
   const [error, setError] = useState('');
+  const router = useRouter();
 
   useEffect(() => {
     const params = new URLSearchParams();
     if (category !== 'Tutti') params.set('category', category);
-    if (search) params.set('q', search);
     api.getStreams(params.toString()).then(setStreams).catch(err => setError(err.message));
-  }, [category, search]);
+  }, [category]);
+
+  function handleSearch(e) {
+    e.preventDefault();
+    const username = search.trim();
+    if (username) router.push(`/profile/${username}`);
+  }
 
   return (
     <div>
@@ -41,12 +48,15 @@ function HomePage() {
           ))}
         </div>
 
-        <input
-          placeholder="Cerca streamer..."
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-          style={{ maxWidth: 320, marginBottom: '1rem' }}
-        />
+        <form onSubmit={handleSearch} style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
+          <input
+            placeholder="Cerca streamer..."
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            style={{ maxWidth: 260 }}
+          />
+          <button type="submit" style={{ padding: '6px 16px', fontSize: 13 }}>Cerca</button>
+        </form>
 
         {error && <p className="error-text">{error}</p>}
         {streams.length === 0 && !error && (
