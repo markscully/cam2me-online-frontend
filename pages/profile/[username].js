@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Navbar from '../../components/Navbar';
 import { useAuth } from '../../context/AuthContext';
+import { api } from '../../lib/api';
 
 const API = process.env.NEXT_PUBLIC_API_URL;
 
@@ -16,6 +17,8 @@ export default function PublicProfile() {
   const [streams, setStreams] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [following, setFollowing] = useState(false);
+  const [followLoading, setFollowLoading] = useState(false);
 
   const isOwnProfile = user?.username === username;
 
@@ -34,6 +37,31 @@ export default function PublicProfile() {
     }
     load();
   }, [username]);
+
+  // Controlla se l'utente segue già questo broadcaster
+  useEffect(() => {
+    if (!user || !username || isOwnProfile) return;
+    api.checkFollow(username)
+      .then(data => setFollowing(data.following))
+      .catch(() => {});
+  }, [user, username, isOwnProfile]);
+
+  async function toggleFollow() {
+    if (!user) { router.push('/login'); return; }
+    setFollowLoading(true);
+    try {
+      if (following) {
+        await api.unfollow(username);
+        setFollowing(false);
+      } else {
+        await api.follow(username);
+        setFollowing(true);
+      }
+    } catch (e) {
+      console.error('[follow]', e);
+    }
+    setFollowLoading(false);
+  }
 
   const liveStreams = streams.filter(s => s.is_live);
   const pastStreams = streams.filter(s => !s.is_live);
@@ -73,19 +101,40 @@ export default function PublicProfile() {
 
           {/* Pulsanti azione */}
           {user && !isOwnProfile && (
-            <Link href={`/messages/${username}`}>
-              <button style={{
-                background: '#6a3de8',
-                color: '#fff',
-                border: 'none',
-                borderRadius: 8,
-                padding: '10px 20px',
-                cursor: 'pointer',
-                fontSize: 14
-              }}>
-                💬 Invia messaggio
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {/* Segui / Smetti di seguire */}
+              <button
+                onClick={toggleFollow}
+                disabled={followLoading}
+                style={{
+                  background: following ? 'transparent' : '#6a3de8',
+                  color: following ? '#888' : '#fff',
+                  border: following ? '1px solid #444' : 'none',
+                  borderRadius: 8,
+                  padding: '10px 20px',
+                  cursor: 'pointer',
+                  fontSize: 14,
+                  fontWeight: 600
+                }}
+              >
+                {following ? '✓ Seguito' : '⭐ Segui'}
               </button>
-            </Link>
+
+              {/* Messaggio */}
+              <Link href={`/messages/${username}`}>
+                <button style={{
+                  background: '#1a1a2e',
+                  color: '#a78bfa',
+                  border: '1px solid #2a2a3f',
+                  borderRadius: 8,
+                  padding: '10px 20px',
+                  cursor: 'pointer',
+                  fontSize: 14
+                }}>
+                  💬 Messaggio
+                </button>
+              </Link>
+            </div>
           )}
 
           {isOwnProfile && (
@@ -141,18 +190,16 @@ export default function PublicProfile() {
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {pastStreams.map(s => (
-                  <Link key={s.id} href={`/stream/${s.id}`}>
-                    <div className="card" style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <div>
-                        <p style={{ margin: 0, fontWeight: 500 }}>{s.title}</p>
-                        <p style={{ margin: '3px 0 0', fontSize: 12, color: '#555' }}>
-                          {new Date(s.created_at).toLocaleDateString('it-IT')}
-                          {s.category && <span style={{ color: '#6a3de8', marginLeft: 8 }}>{s.category}</span>}
-                        </p>
-                      </div>
-                      <span style={{ color: '#444', fontSize: 12 }}>Terminato</span>
+                  <div key={s.id} className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div>
+                      <p style={{ margin: 0, fontWeight: 500 }}>{s.title}</p>
+                      <p style={{ margin: '3px 0 0', fontSize: 12, color: '#555' }}>
+                        {new Date(s.created_at).toLocaleDateString('it-IT')}
+                        {s.category && <span style={{ color: '#6a3de8', marginLeft: 8 }}>{s.category}</span>}
+                      </p>
                     </div>
-                  </Link>
+                    <span style={{ color: '#444', fontSize: 12 }}>Terminato</span>
+                  </div>
                 ))}
               </div>
             )}
