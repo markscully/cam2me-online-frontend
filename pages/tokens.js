@@ -85,7 +85,7 @@ export default function Tokens() {
 
         <h2>Acquista token</h2>
         <p style={{ fontSize: 13, color: '#888', marginBottom: '1rem' }}>
-          ⚠️ Acquisto simulato — nessun pagamento reale. Integra Stripe per i pagamenti reali.
+          ⚠️ Acquisto simulato — nessun pagamento reale. questa parte è ancora in sviluppo.
         </p>
         <div className="grid">
           {packages.map(pkg => (
