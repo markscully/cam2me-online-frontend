@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Head from 'next/head';
 import Link from 'next/link';
 import Navbar from '../components/Navbar';
 import { useAuth } from '../context/AuthContext';
@@ -88,6 +89,31 @@ function HomePage() {
 function WelcomePage() {
   return (
     <div>
+      <Head>
+        <title>Cam2Me — Piattaforma italiana di live streaming</title>
+        <meta name="description" content="Vai live dal browser, interagisci con il tuo pubblico e guadagna con i token. La piattaforma italiana di streaming gratuita." />
+        <meta name="keywords" content="live streaming, streaming italiano, cam online, diretta streaming, broadcaster" />
+        <meta property="og:title" content="Cam2Me — Live streaming italiano" />
+        <meta property="og:description" content="Vai live dal browser, interagisci con il tuo pubblico e guadagna con i token." />
+        <meta property="og:url" content="https://cam2me.online" />
+        <meta property="og:type" content="website" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Cam2Me",
+            "url": "https://cam2me.online",
+            "description": "Piattaforma italiana di live streaming. Vai live dal browser, interagisci con il tuo pubblico e guadagna con i token.",
+            "inLanguage": "it-IT",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://cam2me.online/?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          })}}
+        />
+      </Head>
       <Navbar />
 
       {/* HERO */}
@@ -166,7 +192,5 @@ export default function Index() {
 
   if (loading) return null;
 
-  // Utente loggato → lista stream
-  // Utente non loggato → pagina di benvenuto
   return user ? <HomePage /> : <WelcomePage />;
 }
