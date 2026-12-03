@@ -42,7 +42,7 @@ function HomePage() {
         </div>
 
         <input
-          placeholder="Cerca stream..."
+          placeholder="Cerca streamer..."
           value={search}
           onChange={e => setSearch(e.target.value)}
           style={{ maxWidth: 320, marginBottom: '1rem' }}
@@ -106,6 +106,11 @@ function WelcomePage() {
             "url": "https://cam2me.online",
             "description": "Piattaforma italiana di live streaming. Vai live dal browser, interagisci con il tuo pubblico e guadagna con i token.",
             "inLanguage": "it-IT",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "info@cam2me.online",
+              "contactType": "customer support"
+            },
             "potentialAction": {
               "@type": "SearchAction",
               "target": "https://cam2me.online/?q={search_term_string}",
