@@ -16,6 +16,9 @@ export default function Navbar() {
             <Link href="/messages">
               <span style={{ marginLeft: '1rem', color: '#c9c8c5' }}>Messaggi</span>
             </Link>
+            <Link href="/preferiti">
+              <span style={{ marginLeft: '1rem', color: '#c9c8c5' }}>Preferiti</span>
+            </Link>
             <Link href="/profile">
               <span style={{ marginLeft: '1rem', color: '#c9c8c5' }}>{user.username}</span>
             </Link>
