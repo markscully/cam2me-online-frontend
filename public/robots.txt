@@ -1,0 +1,10 @@
+Robots
+ · TXT
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /messages
+Disallow: /profile/settings
+ 
+Sitemap: https://cam2me.online/sitemap.xml
+ 
