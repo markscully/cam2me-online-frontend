@@ -16,7 +16,9 @@ export default function Footer() {
       <p style={{ margin: 0 }}>
         <Link href="/disclaimer" style={{ color: '#6a3de8' }}>Disclaimer</Link>
         {' · '}
-        <Link href="/disclaimer" style={{ color: '#6a3de8' }}>Termini di utilizzo</Link>
+        <Link href="/terms" style={{ color: '#6a3de8' }}>Termini di utilizzo</Link>
+        {' · '}
+        <Link href="/privacy" style={{ color: '#6a3de8' }}>Privacy Policy</Link>
       </p>
     </footer>
   );
