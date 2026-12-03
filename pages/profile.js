@@ -6,14 +6,31 @@ import Navbar from '../components/Navbar';
 
 const API = process.env.NEXT_PUBLIC_API_URL;
 
+function formatDuration(start, end) {
+  if (!start) return '—';
+  const ms = (end ? new Date(end) : new Date()) - new Date(start);
+  if (ms < 0) return '—';
+  const totalSeconds = Math.floor(ms / 1000);
+  const h = Math.floor(totalSeconds / 3600);
+  const m = Math.floor((totalSeconds % 3600) / 60);
+  const s = totalSeconds % 60;
+  if (h > 0) return `${h}h ${m}m`;
+  if (m > 0) return `${m}m ${s}s`;
+  return `${s}s`;
+}
+
 export default function ProfilePage() {
-  const { user, token, balance } = useAuth();
+  const { user, balance } = useAuth();
   const router = useRouter();
 
   const [transactions, setTransactions] = useState([]);
   const [streams, setStreams] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState('overview'); // 'overview' | 'transactions' | 'streams'
+  const [tab, setTab] = useState('overview');
+
+  function getToken() {
+    return typeof window !== 'undefined' ? localStorage.getItem('token') : null;
+  }
 
   useEffect(() => {
     if (!user) { router.push('/login'); return; }
@@ -22,6 +39,7 @@ export default function ProfilePage() {
 
   async function fetchData() {
     setLoading(true);
+    const token = getToken();
     try {
       const [txRes, stRes] = await Promise.all([
         fetch(`${API}/api/profile/transactions`, {
@@ -204,9 +222,10 @@ export default function ProfilePage() {
                         {s.category && <span style={{ color: '#6a3de8', marginLeft: 8 }}>{s.category}</span>}
                       </p>
                     </div>
-                    {s.is_live && (
-                      <span style={{ color: '#e53935', fontSize: 12, fontWeight: 600 }}>● LIVE</span>
-                    )}
+                    {s.is_live
+                      ? <span style={{ color: '#e53935', fontSize: 12, fontWeight: 600 }}>● LIVE</span>
+                      : <span style={{ color: '#555', fontSize: 12 }}>{formatDuration(s.created_at, s.ended_at)}</span>
+                    }
                   </div>
                 ))}
               </div>
@@ -246,6 +265,11 @@ export default function ProfilePage() {
             {/* TAB STREAM */}
             {tab === 'streams' && (
               <div>
+                {/* Conteggio totale */}
+                <p style={{ fontSize: 13, color: '#666', marginBottom: '1rem' }}>
+                  {streams.length === 0 ? 'Nessuno stream ancora.' : `${streams.length} stream totali`}
+                </p>
+
                 {streams.length === 0 ? (
                   <div style={{ textAlign: 'center', padding: '2rem' }}>
                     <p style={{ color: '#555', fontSize: 14 }}>Non hai ancora fatto stream.</p>
@@ -256,20 +280,37 @@ export default function ProfilePage() {
                     background: '#0e0e13', border: '1px solid #2a2a3f',
                     borderRadius: 8, padding: '0.9rem 1rem',
                     marginBottom: '0.6rem',
-                    display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8
+                    display: 'flex', justifyContent: 'space-between',
+                    alignItems: 'center', flexWrap: 'wrap', gap: 8
                   }}>
                     <div>
                       <p style={{ margin: 0, fontSize: 14, fontWeight: 500 }}>{s.title}</p>
-                      <p style={{ margin: '3px 0 0', fontSize: 12, color: '#555' }}>
-                        {new Date(s.created_at).toLocaleDateString('it-IT')}
-                        {s.category && <span style={{ color: '#6a3de8', marginLeft: 8 }}>{s.category}</span>}
+                      <p style={{ margin: '4px 0 0', fontSize: 12, color: '#555' }}>
+                        📅 {new Date(s.created_at).toLocaleDateString('it-IT', {
+                          day: '2-digit', month: 'long', year: 'numeric'
+                        })}
+                        {' '}
+                        🕐 {new Date(s.created_at).toLocaleTimeString('it-IT', {
+                          hour: '2-digit', minute: '2-digit'
+                        })}
+                        {s.category && (
+                          <span style={{ color: '#6a3de8', marginLeft: 10 }}>{s.category}</span>
+                        )}
                       </p>
                     </div>
-                    {s.is_live ? (
-                      <span style={{ color: '#e53935', fontSize: 12, fontWeight: 600 }}>● LIVE ora</span>
-                    ) : (
-                      <span style={{ color: '#444', fontSize: 12 }}>Terminato</span>
-                    )}
+                    <div style={{ textAlign: 'right' }}>
+                      {s.is_live ? (
+                        <span style={{ color: '#e53935', fontSize: 12, fontWeight: 600 }}>● LIVE ora</span>
+                      ) : (
+                        <span style={{
+                          background: '#1a1a2e', border: '1px solid #2a2a3f',
+                          borderRadius: 6, padding: '3px 10px',
+                          fontSize: 12, color: '#888'
+                        }}>
+                          ⏱ {formatDuration(s.created_at, s.ended_at)}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
