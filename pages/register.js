@@ -172,7 +172,7 @@ export default function Register() {
             disabled={busy}
             style={{ width: '100%', marginTop: '1rem', padding: '0.8rem' }}
           >
-            {busy ? 'Creazione account...' : 'Ho letto i termini di utilizzo e crea account gratis'}
+            {busy ? 'Creazione account...' : 'Ho letto i termini di utilizzo e creo account gratis'}
           </button>
         </form>
 
