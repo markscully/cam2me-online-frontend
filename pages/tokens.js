@@ -130,10 +130,9 @@ export default function Tokens() {
                 <option value="">Metodo di pagamento...</option>
                 <option value="bank_transfer">Bonifico bancario</option>
                 <option value="paypal">PayPal</option>
-                <option value="crypto">Criptovaluta</option>
               </select>
               <input
-                placeholder="Dettagli (IBAN, email PayPal, wallet...)"
+                placeholder="Dettagli (IBAN, email PayPal)"
                 value={payoutForm.details}
                 onChange={e => setPayoutForm(p => ({ ...p, details: e.target.value }))}
                 required
