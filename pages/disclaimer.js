@@ -29,6 +29,17 @@ export default function Disclaimer() {
           </p>
         </section>
 
+              <section style={{ marginBottom: '1.5rem' }}>
+          <h3 style={{ fontSize: 15, marginBottom: '0.5rem', color: '#a78bfa' }}>Responsabilità per contenuti musicali e diritti d autore</h3>
+          <p style={{ fontSize: 14, color: '#aaa', lineHeight: 1.7 }}>
+          I broadcaster che trasmettono musica o altri contenuti protetti da diritto d'autore 
+(SIAE, SCF o altri enti) sono gli unici responsabili dell'ottenimento delle relative 
+licenze. Cam2Me non risponde di alcuna violazione del diritto d'autore commessa dagli 
+utenti durante le trasmissioni. I contenuti segnalati come illeciti saranno rimossi 
+tempestivamente ai sensi del D.Lgs. 70/2003 e del Regolamento (UE) 2022/2065 (DSA).
+          </p>
+        </section>
+
         <section style={{ marginBottom: '1.5rem' }}>
           <h3 style={{ fontSize: 15, marginBottom: '0.5rem', color: '#a78bfa' }}>Limitazione di Responsabilità</h3>
           <p style={{ fontSize: 14, color: '#aaa', lineHeight: 1.7 }}>
