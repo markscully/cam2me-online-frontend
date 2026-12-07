@@ -38,7 +38,7 @@ export default function Terms() {
           <p>
             Cam2Me è una piattaforma di live streaming che permette agli utenti di trasmettere
             contenuti in diretta e interagire tramite chat. La piattaforma mette a disposizione
-            un sistema di token virtuali per supportare i creator tramite tip.
+            un sistema di token virtuali per supportare i creator tramite tip. Ai minori di 18 anni è vietato acquistare token
           </p>
         </section>
 
@@ -46,10 +46,11 @@ export default function Terms() {
           <h2 style={{ fontSize: 18, color: '#a78bfa' }}>3. Registrazione e account</h2>
           <p>Per utilizzare Cam2Me devi:</p>
           <ul style={{ paddingLeft: '1.5rem', lineHeight: 2 }}>
-            <li>Avere almeno 18 anni</li>
+            <li>Avere almeno 16 anni</li>
             <li>Fornire dati veritieri in fase di registrazione</li>
             <li>Mantenere riservate le credenziali di accesso</li>
             <li>Essere responsabile di tutte le attività svolte con il tuo account</li>
+              <li> Non donare token ai minori di 18 anni </li>
           </ul>
         </section>
 
@@ -61,8 +62,9 @@ export default function Terms() {
             <li>Contengano violenza, odio, discriminazione o molestie verso altri utenti</li>
             <li>Violino diritti d'autore o altri diritti di proprietà intellettuale</li>
             <li>Costituiscano spam, phishing o truffe</li>
-            <li>Coinvolgano minori in qualsiasi forma</li>
+            <li>Coinvolgano minori di 16 anni senza il loro consenso</li>
             <li>Siano finalizzati a danneggiare la piattaforma o altri utenti</li>
+              <li> atti che si possano definire bullismo fisico o verbale </li>
           </ul>
         </section>
 
