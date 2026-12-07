@@ -14,7 +14,7 @@ export default function cookies() {
       
       
         <section style={{ marginBottom: '1.5rem' }}>
-          <h3 style={{ fontSize: 15, marginBottom: '0.5rem', color: '#a78bfa' }}>Segnalazioni</h3>
+          <h3 style={{ fontSize: 15, marginBottom: '0.5rem', color: '#a78bfa' }}>i nostri Cookies</h3>
           <p style={{ fontSize: 14, color: '#aaa', lineHeight: 1.7 }}>
 Cam2Me non utilizza cookie di profilazione o di tracciamento. Vengono utilizzati esclusivamente cookie tecnici necessari al funzionamento del servizio (autenticazione tramite token JWT conservato in localStorage)
 
