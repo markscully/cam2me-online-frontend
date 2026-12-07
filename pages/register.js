@@ -160,7 +160,7 @@ export default function Register() {
           <label style={{ fontSize: 13, color: '#aaa' }}>Dove sei? (opzionale)</label>
           <input
             name="location"
-            placeholder="Es. Milano, Roma, Palermo..."
+            placeholder="Es. Milano, Casa, Palermo..."
             value={form.location}
             onChange={handleChange}
           />
@@ -172,7 +172,7 @@ export default function Register() {
             disabled={busy}
             style={{ width: '100%', marginTop: '1rem', padding: '0.8rem' }}
           >
-            {busy ? 'Creazione account...' : 'Crea account gratis'}
+            {busy ? 'Creazione account...' : 'Ho letto i termini di utilizzo e crea account gratis'}
           </button>
         </form>
 
