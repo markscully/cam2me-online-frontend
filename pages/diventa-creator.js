@@ -183,24 +183,24 @@ export default function DiventaCreator() {
             I payout vengono effettuati tramite bonifico bancario sull'IBAN indicato.
           </p>
 
-                   {/* Accettazione termini */}
+                 {/* Accettazione termini */}
           <div style={{
             background: '#0a0a0f', border: '1px solid #2a2a3f',
             borderRadius: 8, padding: '1rem', marginBottom: '1rem'
           }}>
-            <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, cursor: 'pointer' }}>
+            <p style={{ fontSize: 12, color: '#888', lineHeight: 1.6, margin: '0 0 0.75rem' }}>
+              Dichiaro di avere almeno 18 anni, che i dati inseriti sono veritieri e che
+              sono responsabile della corretta dichiarazione fiscale dei proventi ricevuti
+              tramite Cam2Me. I payout sono soggetti alle normative fiscali italiane vigenti.
+            </p>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
               <input
                 type="checkbox"
                 checked={form.accepted_terms}
                 onChange={e => setForm(p => ({ ...p, accepted_terms: e.target.checked }))}
                 required
-                style={{ marginTop: 2, flexShrink: 0 }}
               />
-              <span style={{ fontSize: 12, color: '#888', lineHeight: 1.6, flex: 1, minWidth: 0 }}>
-                Dichiaro di avere almeno 18 anni, che i dati inseriti sono veritieri e che
-                sono responsabile della corretta dichiarazione fiscale dei proventi ricevuti
-                tramite Cam2Me. I payout sono soggetti alle normative fiscali italiane vigenti.
-              </span>
+              <span style={{ fontSize: 13, color: '#ccc' }}>Accetto e confermo</span>
             </label>
           </div>
           <button type="submit" disabled={busy || !form.accepted_terms} style={{ width: '100%', padding: '0.75rem' }}>
