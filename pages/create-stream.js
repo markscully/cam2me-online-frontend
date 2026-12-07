@@ -127,17 +127,18 @@ export default function CreateStream() {
                 }}
               />
 
-              <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, cursor: 'pointer' }}>
+              <p style={{ fontSize: 12, color: '#aaa', lineHeight: 1.6, margin: '0 0 0.5rem' }}>
+                Confermo di avere più di 18 anni e di essere consapevole delle regole della categoria Adulti.
+                Sono responsabile dei contenuti che trasmetto.
+              </p>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}>
                 <input
                   type="checkbox"
                   checked={adultiChecked}
                   onChange={e => setAdultiChecked(e.target.checked)}
-                  style={{ marginTop: 2, flexShrink: 0 }}
+                  style={{ flexShrink: 0 }}
                 />
-                <span style={{ fontSize: 12, color: '#aaa', lineHeight: 1.6 }}>
-                  Confermo di avere più di 18 anni e di essere consapevole delle regole della categoria Adulti.
-                  Sono responsabile dei contenuti che trasmetto.
-                </span>
+                <span style={{ fontSize: 12, color: '#aaa' }}>Accetto e confermo</span>
               </label>
             </div>
           )}
