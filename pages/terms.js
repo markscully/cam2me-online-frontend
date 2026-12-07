@@ -20,7 +20,7 @@ export default function Terms() {
           <strong style={{ color: '#e53935' }}>⚠️ questa piattaforma è per tutti gli over 16+ MA una parte è riservata ai +18 Vietato ai minori di 18 anni</strong>
           <p style={{ margin: '6px 0 0', fontSize: 13, color: '#aaa' }}>
             L'accesso e l'utilizzo della sezione adulti di Cam2Me è riservato esclusivamente a persone maggiorenni (18 anni compiuti).
-            Accedendo alla piattaforma dichiari di avere almeno 18 anni. se non sei maggiorenne e dichiari il falso la piattaforma non si ritiene responsabile. 
+            Accedendo alla sezione dichiari di avere almeno 18 anni. se non sei maggiorenne e dichiari il falso la piattaforma non si ritiene responsabile. 
           </p>
         </section>
 
