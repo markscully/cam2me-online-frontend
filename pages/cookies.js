@@ -1,34 +1,34 @@
 import Navbar from '../components/Navbar';
 import Link from 'next/link';
 
-
-export default function Cookies() {
+export default function Disclaimer() {
   return (
     <div>
-      <Head>
-        <title>utilizzo dei cookies</title>
-        <meta name="description" content="i nostri cookies." />
-      </Head>
       <Navbar />
-      <div className="container" style={{ maxWidth: 760, padding: '2rem 1rem' }}>
-        <h1 style={{ fontSize: 26, marginBottom: 4 }}>Cookies</h1>
-        <p style={{ color: '#888', fontSize: 13, marginBottom: '2rem' }}>
-          Ultimo aggiornamento: dicembre 2026
+      <div className="form-box" style={{ maxWidth: 700, textAlign: 'left' }}>
+        <h2 style={{ marginBottom: '0.5rem' }}>Disclaimer</h2>
+        <p style={{ fontSize: 12, color: '#666', marginBottom: '1.5rem' }}>
+          Ultimo aggiornamento: {new Date().toLocaleDateString('it-IT')}
         </p>
 
-        <section style={{ marginBottom: '2rem' }}>
-          <h2 style={{ fontSize: 18, color: '#a78bfa' }}>Cookies</h2>
-          <p>
-            Cam2Me non utilizza cookie di profilazione o di tracciamento. Vengono utilizzati esclusivamente
-            cookie tecnici necessari al funzionamento del servizio (autenticazione tramite token JWT
-            conservato in localStorage).
+      
+      
+        <section style={{ marginBottom: '1.5rem' }}>
+          <h3 style={{ fontSize: 15, marginBottom: '0.5rem', color: '#a78bfa' }}>Segnalazioni</h3>
+          <p style={{ fontSize: 14, color: '#aaa', lineHeight: 1.7 }}>
+
+
+
+
+          
           </p>
         </section>
 
+       
 
-        <p style={{ color: '#555', fontSize: 13 }}>
-          <Link href="/" style={{ color: '#a78bfa' }}>← Torna alla home</Link>
-        </p>
+        <div style={{ marginTop: '2rem', paddingTop: '1rem', borderTop: '1px solid #2a2a2f' }}>
+          <Link href="/" style={{ color: '#a78bfa', fontSize: 13 }}>← Torna alla home</Link>
+        </div>
       </div>
     </div>
   );
