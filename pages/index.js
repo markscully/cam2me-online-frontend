@@ -118,7 +118,7 @@ function WelcomePage() {
             "inLanguage": "it-IT",
             "contactPoint": {
               "@type": "ContactPoint",
-              "email": "info@cam2me.online",
+              "email": "cam2meinfo@proton.me",
               "contactType": "customer support"
             },
             "potentialAction": {
