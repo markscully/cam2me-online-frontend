@@ -16,7 +16,7 @@ export default function Terms() {
           Ultimo aggiornamento: dicembre 2026
         </p>
 
-        <section style={{ marginBottom: '2rem', padding: '1rem 1.25rem', background: '#1a0a0a', border: '1px solid #c62828', borderRadius: 8 }}>
+        <section style={{ marginBottom: '2rem', padding: '1rem 1.25rem', background: '#1a0a0b', border: '1px solid #c62828', borderRadius: 8 }}>
           <strong style={{ color: '#e53935' }}>⚠️ questa piattaforma è per tutti gli over 16+ MA una parte è riservata ai +18 Vietato ai minori di 18 anni</strong>
           <p style={{ margin: '6px 0 0', fontSize: 13, color: '#aaa' }}>
             L'accesso e l'utilizzo della sezione adulti di Cam2Me è riservato esclusivamente a persone maggiorenni (18 anni compiuti).
