@@ -4,7 +4,7 @@ import Navbar from '../components/Navbar';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
 
-const CATEGORIES = ['Musica', 'Gaming', 'Arte', 'Cucina', 'Sport', 'Tecnologia', 'Chiacchiere'];
+const CATEGORIES = ['Musica', 'Gaming', 'Arte', 'Cucina', 'Sport', 'Tecnologia', 'Chiacchiere', 'adulti'];
 
 export default function CreateStream() {
   const [form, setForm] = useState({ title: '', category: '' });
