@@ -183,7 +183,7 @@ export default function DiventaCreator() {
             I payout vengono effettuati tramite bonifico bancario sull'IBAN indicato.
           </p>
 
-          {/* Accettazione termini */}
+                   {/* Accettazione termini */}
           <div style={{
             background: '#0a0a0f', border: '1px solid #2a2a3f',
             borderRadius: 8, padding: '1rem', marginBottom: '1rem'
@@ -196,14 +196,13 @@ export default function DiventaCreator() {
                 required
                 style={{ marginTop: 2, flexShrink: 0 }}
               />
-<span style={{ fontSize: 12, color: '#888', lineHeight: 1.6, flex: 1, minWidth: 0 }}>
+              <span style={{ fontSize: 12, color: '#888', lineHeight: 1.6, flex: 1, minWidth: 0 }}>
                 Dichiaro di avere almeno 18 anni, che i dati inseriti sono veritieri e che
                 sono responsabile della corretta dichiarazione fiscale dei proventi ricevuti
                 tramite Cam2Me. I payout sono soggetti alle normative fiscali italiane vigenti.
               </span>
             </label>
           </div>
-
           <button type="submit" disabled={busy || !form.accepted_terms} style={{ width: '100%', padding: '0.75rem' }}>
             {busy ? 'Salvataggio...' : existing ? 'Aggiorna dati' : 'Invia dati'}
           </button>
