@@ -196,7 +196,7 @@ export default function DiventaCreator() {
                 required
                 style={{ marginTop: 2, flexShrink: 0 }}
               />
-              <span style={{ fontSize: 12, color: '#888', lineHeight: 1.6 }}>
+<span style={{ fontSize: 12, color: '#888', lineHeight: 1.6, flex: 1, minWidth: 0 }}>
                 Dichiaro di avere almeno 18 anni, che i dati inseriti sono veritieri e che
                 sono responsabile della corretta dichiarazione fiscale dei proventi ricevuti
                 tramite Cam2Me. I payout sono soggetti alle normative fiscali italiane vigenti.
