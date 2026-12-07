@@ -15,8 +15,9 @@ export default function Footer() {
         <Link href="/disclaimer" style={{ color: '#555', marginRight: '1rem' }}>Disclaimer</Link>
         <Link href="/terms" style={{ color: '#555', marginRight: '1rem' }}>Termini di utilizzo</Link>
         <Link href="/privacy" style={{ color: '#555', marginRight: '1rem' }}>Privacy Policy</Link>
+       <Link href="/cookies" style={{ color: '#a78bfa' }}>Cookies</link>
         <Link href="/diventa-creator" style={{ color: '#a78bfa' }}>Diventa Creator</Link>
-        <link href="/cookies" style={{ color: '#a78bfa' }}>Cookies</link>
+     
       </div>
       <p style={{ margin: 0 }}>© {new Date().getFullYear()} Cam2Me — Tutti i diritti riservati</p>
     </footer>
