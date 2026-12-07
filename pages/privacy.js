@@ -88,7 +88,7 @@ export default function Privacy() {
           </ul>
           <p style={{ marginTop: '0.75rem' }}>
             Per esercitare questi diritti scrivi a{' '}
-            <a href="mailto:info@cam2me.online" style={{ color: '#a78bfa' }}>info@cam2me.online</a>.
+            <a href="mailto:yasha.man@gmail.com" style={{ color: '#a78bfa' }}>contattaci</a>.
           </p>
         </section>
 
