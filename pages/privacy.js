@@ -92,17 +92,10 @@ export default function Privacy() {
           </p>
         </section>
 
-        <section style={{ marginBottom: '2rem' }}>
-          <h2 style={{ fontSize: 18, color: '#a78bfa' }}>8. Cookie</h2>
-          <p>
-            Cam2Me non utilizza cookie di profilazione o di tracciamento. Vengono utilizzati esclusivamente
-            cookie tecnici necessari al funzionamento del servizio (autenticazione tramite token JWT
-            conservato in localStorage).
-          </p>
-        </section>
+        
 
         <section style={{ marginBottom: '3rem' }}>
-          <h2 style={{ fontSize: 18, color: '#a78bfa' }}>9. Modifiche</h2>
+          <h2 style={{ fontSize: 18, color: '#a78bfa' }}>8. Modifiche</h2>
           <p>
             Ci riserviamo il diritto di modificare questa Privacy Policy. Le modifiche sostanziali
             saranno comunicate agli utenti registrati via email o tramite avviso sulla piattaforma.
