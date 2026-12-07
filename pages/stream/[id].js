@@ -402,6 +402,8 @@ export default function StreamPage() {
   const [tipError, setTipError] = useState('');
   const [tipSending, setTipSending] = useState(false);
   const [chatError, setChatError] = useState('');
+  const [adultiGate, setAdultiGate] = useState(false); // true = mostra schermata verifica età
+  const [adultiConfirmed, setAdultiConfirmed] = useState(false);
 
   const socketRef = useRef(null);
   const messagesEndRef = useRef(null);
@@ -418,7 +420,14 @@ export default function StreamPage() {
     if (!id) return;
 
     api.getStream(id)
-      .then(s => { setStream(s); setViewers(s.viewers); })
+      .then(s => {
+        setStream(s);
+        setViewers(s.viewers);
+        // Se è uno stream Adulti e l'utente non è il broadcaster → mostra gate
+        if (s.category === 'Adulti') {
+          setAdultiGate(true);
+        }
+      })
       .catch(err => setError(err.message));
 
     api.getMessages(id).then(setMessages).catch(() => {});
