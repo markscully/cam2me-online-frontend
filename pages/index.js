@@ -207,7 +207,7 @@ function WelcomePage() {
         background: 'radial-gradient(ellipse at bottom, #1e1040 0%, #0f0f12 70%)'
       }}>
         <h2 style={{ fontSize: 28, fontWeight: 700, marginBottom: 12 }}>Pronto a iniziare?</h2>
-        <p style={{ color: '#666', marginBottom: 28, fontSize: 15 }}>Crea il tuo account gratis e vai live in pochi minuti.</p>
+        <p style={{ color: '#666', marginBottom: 28, fontSize: 15 }}>Leggi i termini di utilizzo e vai live in pochi minuti.</p>
         <Link href="/register">
           <button style={{ padding: '14px 36px', fontSize: 16 }}>
             Crea account gratis
