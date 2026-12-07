@@ -122,7 +122,7 @@ export default function Terms() {
             Codice del Consumo (D.Lgs. 206/2005).
           </p>
           <p style={{ marginTop: '0.75rem' }}>
-            Per contatti: <a href="mailto:yasha.man@gmail.com" style={{ color: '#a78bfa' }}>contatti</a>
+            Per contatti: <a href="mailto:cam2meinfo@proton.me" style={{ color: '#a78bfa' }}>contatti</a>
           </p>
         </section>
 
