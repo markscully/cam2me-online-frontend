@@ -6,13 +6,14 @@ import Navbar from '../components/Navbar';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
 
-const CATEGORIES = ['Tutti', 'Musica', 'Gaming', 'Arte', 'Cucina', 'Sport', 'Tecnologia', 'Chiacchiere'];
+const CATEGORIES = ['Tutti', 'Musica', 'Gaming', 'Arte', 'Cucina', 'Sport', 'Tecnologia', 'Chiacchiere', 'Adulti'];
 
 function HomePage() {
   const [streams, setStreams] = useState([]);
   const [category, setCategory] = useState('Tutti');
   const [search, setSearch] = useState('');
   const [error, setError] = useState('');
+  const [adultiConfirmed, setAdultiConfirmed] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
@@ -35,15 +36,25 @@ function HomePage() {
           {CATEGORIES.map(c => (
             <button
               key={c}
-              onClick={() => setCategory(c)}
+              onClick={() => {
+                if (c === 'Adulti' && !adultiConfirmed) {
+                  if (window.confirm('⚠️ Sezione Adulti\n\nQuesta sezione contiene contenuti per soli adulti (18+).\n\nDichiari di avere almeno 18 anni e di voler accedere a questi contenuti?')) {
+                    setAdultiConfirmed(true);
+                    setCategory('Adulti');
+                  }
+                } else {
+                  setCategory(c);
+                }
+              }}
               style={{
-                background: category === c ? '#6a3de8' : '#1a1a1f',
-                border: '1px solid #2a2a2f',
+                background: category === c ? (c === 'Adulti' ? '#8b1a1a' : '#6a3de8') : '#1a1a1f',
+                border: `1px solid ${c === 'Adulti' ? '#c62828' : '#2a2a2f'}`,
                 padding: '6px 14px',
-                fontSize: 13
+                fontSize: 13,
+                color: c === 'Adulti' ? '#ff8a80' : undefined
               }}
             >
-              {c}
+              {c === 'Adulti' ? '🔞 Adulti' : c}
             </button>
           ))}
         </div>
@@ -79,6 +90,11 @@ function HomePage() {
                     : <span style={{ fontSize: 36 }}>🎥</span>
                   }
                   <span className="live-badge" style={{ position: 'absolute', top: 8, left: 8 }}>LIVE</span>
+                  {s.category === 'Adulti' && (
+                    <span style={{ position: 'absolute', top: 8, right: 8, background: 'rgba(139,0,0,0.85)', color: '#ff8a80', fontSize: 11, fontWeight: 700, padding: '2px 6px', borderRadius: 4 }}>
+                      🔞 +18
+                    </span>
+                  )}
                   <span style={{ position: 'absolute', bottom: 8, right: 8, background: 'rgba(0,0,0,0.7)', fontSize: 12, padding: '2px 8px', borderRadius: 4 }}>
                     👁 {s.viewers}
                   </span>
