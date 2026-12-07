@@ -15,7 +15,7 @@ export default function Footer() {
         <Link href="/disclaimer" style={{ color: '#555', marginRight: '1rem' }}>Disclaimer</Link>
         <Link href="/terms" style={{ color: '#555', marginRight: '1rem' }}>Termini di utilizzo</Link>
         <Link href="/privacy" style={{ color: '#555', marginRight: '1rem' }}>Privacy Policy</Link>
-       <Link href="/cookies" style={{ color: '#a78bfa', marginRight: '1rem'  }}>Cookies</link>
+      <Link href="/cookies" style={{ color: '#a78bfa', marginRight: '1rem' }}>Cookies</Link>
         <Link href="/diventa-creator" style={{ color: '#a78bfa' }}>Diventa Creator</Link>
      
       </div>
