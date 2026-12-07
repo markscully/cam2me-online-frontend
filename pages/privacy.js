@@ -20,7 +20,7 @@ export default function Privacy() {
           <h2 style={{ fontSize: 18, color: '#a78bfa' }}>1. Titolare del trattamento</h2>
           <p>
             Il titolare del trattamento dei dati personali è <strong>Cam2Me</strong>, raggiungibile all'indirizzo
-            email <a href="mailto:yasha.man@gmail.com" style={{ color: '#a78bfa' }}>email</a>.
+            email <a href="mailto:cam2meinfo@proton.me" style={{ color: '#a78bfa' }}>email</a>.
           </p>
         </section>
 
@@ -88,7 +88,7 @@ export default function Privacy() {
           </ul>
           <p style={{ marginTop: '0.75rem' }}>
             Per esercitare questi diritti scrivi a{' '}
-            <a href="mailto:yasha.man@gmail.com" style={{ color: '#a78bfa' }}>contattaci</a>.
+            <a href="mailto:cam2meinfo@proton.me" style={{ color: '#a78bfa' }}>contattaci</a>.
           </p>
         </section>
 
