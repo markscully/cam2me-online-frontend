@@ -4,10 +4,12 @@ import Navbar from '../components/Navbar';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
 
-const CATEGORIES = ['Musica', 'Gaming', 'Arte', 'Cucina', 'Sport', 'Tecnologia', 'Chiacchiere', 'adulti'];
+const CATEGORIES = ['Musica', 'Gaming', 'Arte', 'Cucina', 'Sport', 'Tecnologia', 'Chiacchiere', 'Adulti'];
 
 export default function CreateStream() {
   const [form, setForm] = useState({ title: '', category: '' });
+  const [birthDate, setBirthDate] = useState('');
+  const [adultiChecked, setAdultiChecked] = useState(false);
   const [error, setError] = useState('');
   const { user, loading } = useAuth();
   const router = useRouter();
@@ -23,14 +25,35 @@ export default function CreateStream() {
     );
   }
 
+  const isAdulti = form.category === 'Adulti';
+
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
 
-    // Controllo di sicurezza extra per la categoria
     if (!form.category) {
       setError('Seleziona una categoria per continuare.');
       return;
+    }
+
+    // Verifica età per categoria Adulti
+    if (isAdulti) {
+      if (!adultiChecked) {
+        setError('Devi confermare di avere più di 18 anni per trasmettere nella categoria Adulti.');
+        return;
+      }
+      if (!birthDate) {
+        setError('Inserisci la tua data di nascita per continuare.');
+        return;
+      }
+      const birth = new Date(birthDate);
+      const today = new Date();
+      const age = today.getFullYear() - birth.getFullYear() -
+        (today < new Date(today.getFullYear(), birth.getMonth(), birth.getDate()) ? 1 : 0);
+      if (age < 18) {
+        setError('Devi avere almeno 18 anni per trasmettere nella categoria Adulti.');
+        return;
+      }
     }
 
     try {
@@ -62,8 +85,63 @@ export default function CreateStream() {
             style={{ width: '100%', padding: '0.6rem', background: '#0f0f12', border: '1px solid #333', borderRadius: 4, color: '#fff', marginTop: 4 }}
           >
             <option value="" disabled>Seleziona categoria...</option>
-            {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+            {CATEGORIES.map(c => (
+              <option key={c} value={c}>{c === 'Adulti' ? '🔞 Adulti' : c}</option>
+            ))}
           </select>
+
+          {/* Box verifica età — appare solo se si sceglie Adulti */}
+          {isAdulti && (
+            <div style={{
+              marginTop: '1rem',
+              background: '#1a0a0a',
+              border: '1px solid #c62828',
+              borderRadius: 8,
+              padding: '1rem'
+            }}>
+              <p style={{ fontSize: 13, color: '#ff8a80', fontWeight: 600, margin: '0 0 0.75rem' }}>
+                🔞 Verifica età — Categoria Adulti
+              </p>
+              <p style={{ fontSize: 12, color: '#aaa', margin: '0 0 0.75rem', lineHeight: 1.6 }}>
+                La categoria Adulti è riservata a contenuti sensuali per maggiorenni.
+                Sono vietati: atti sessuali espliciti, nudità totale, alcol, fumo, linguaggio volgare e violenza.
+              </p>
+
+              <label style={{ fontSize: 12, color: '#aaa', display: 'block', marginBottom: 4 }}>
+                Data di nascita *
+              </label>
+              <input
+                type="date"
+                value={birthDate}
+                onChange={e => setBirthDate(e.target.value)}
+                required={isAdulti}
+                style={{
+                  width: '100%',
+                  padding: '0.6rem',
+                  background: '#0f0f12',
+                  border: '1px solid #c62828',
+                  borderRadius: 4,
+                  color: '#fff',
+                  marginBottom: '0.75rem',
+                  boxSizing: 'border-box'
+                }}
+              />
+
+              <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, cursor: 'pointer' }}>
+                <input
+                  type="checkbox"
+                  checked={adultiChecked}
+                  onChange={e => setAdultiChecked(e.target.checked)}
+                  style={{ marginTop: 2, flexShrink: 0 }}
+                />
+                <span style={{ fontSize: 12, color: '#aaa', lineHeight: 1.6 }}>
+                  Confermo di avere più di 18 anni e di essere consapevole delle regole della categoria Adulti.
+                  Sono responsabile dei contenuti che trasmetto.
+                </span>
+              </label>
+            </div>
+          )}
+
           {error && <p className="error-text">{error}</p>}
           <button type="submit" style={{ width: '100%', marginTop: '1rem' }}>Crea stream e vai live</button>
         </form>
