@@ -193,7 +193,7 @@ function WelcomePage() {
           style={{
             display: 'block',
             width: '100%',
-            maxWidth: 560,
+            maxWidth: 320,
             margin: '32px auto 0',
             borderRadius: 12,
             background: '#000'
