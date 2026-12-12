@@ -148,10 +148,10 @@ function WelcomePage() {
       <Navbar />
 
       {/* HERO */}
-      <div style={{
-        textAlign: 'center',
-        padding: '80px 24px 60px',
-        background: 'radial-gradient(ellipse at top, #1e1040 0%, #0f0f12 70%)'
+   <div style={{ fontSize: 'clamp(40px, 8vw, 72px)', fontWeight: 800, letterSpacing: '-1px', marginBottom: 12 }}>
+  <span style={{ background: 'linear-gradient(135deg, #a78bfa, #6a3de8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>cam2me</span>
+  <span style={{ color: '#c9c8c5', fontWeight: 600 }}>.online</span>
+</div>
       }}>
         <h1 style={{
           fontSize: 'clamp(32px, 6vw, 56px)',
