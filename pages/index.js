@@ -184,7 +184,25 @@ function WelcomePage() {
             </button>
           </Link>
         </div>
+  {/* ⬇️ VIDEO: incolla da qui */}
+        <video
+          src="/promo.mp4#t=0.1"
+          controls
+          playsInline
+          preload="metadata"
+          style={{
+            display: 'block',
+            width: '100%',
+            maxWidth: 560,
+            margin: '32px auto 0',
+            borderRadius: 12,
+            background: '#000'
+          }}
+        />
+                
       </div>
+
+
 
       {/* FEATURES */}
       <div style={{ maxWidth: 1100, margin: '0 auto', padding: '60px 24px' }}>
