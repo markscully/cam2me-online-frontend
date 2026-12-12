@@ -152,7 +152,6 @@ function WelcomePage() {
   <span style={{ background: 'linear-gradient(135deg, #a78bfa, #6a3de8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>cam2me</span>
   <span style={{ color: '#c9c8c5', fontWeight: 600 }}>.online</span>
 </div>
-      }}>
         <h1 style={{
           fontSize: 'clamp(32px, 6vw, 56px)',
           fontWeight: 700,
