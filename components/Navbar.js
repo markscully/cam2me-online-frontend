@@ -6,7 +6,12 @@ export default function Navbar() {
 
   return (
     <nav className="navbar">
-      <Link href="/"><strong style={{ color: '#a78bfa', fontSize: 20 }}>Cam2Me</strong></Link>
+     <Link href="/" style={{ textDecoration: 'none' }}>
+  <span style={{ fontSize: 22, fontWeight: 800, letterSpacing: '-0.5px' }}>
+    <span style={{ background: 'linear-gradient(135deg, #a78bfa, #6a3de8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>cam2me</span>
+    <span style={{ color: '#c9c8c5', fontWeight: 600 }}>.online</span>
+  </span>
+</Link>
       <div>
         {user ? (
           <>
