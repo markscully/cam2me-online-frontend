@@ -210,7 +210,7 @@ function WelcomePage() {
           {[
             { icon: '🎥', title: 'Streaming dal browser', desc: 'Vai live direttamente dal browser, senza installare nessun software.' },
             { icon: '💬', title: 'Chat in tempo reale', desc: 'Interagisci con il tuo pubblico durante la diretta.' },
-            { icon: '🪙', title: 'Guadagna con i token', desc: 'I tuoi fan ti supportano con token. Commissione zero per i creator.' },
+            { icon: '🪙', title: 'Guadagna con i token', desc: 'I tuoi fan ti supportano con token. Commissioni basse per i creator.' },
             { icon: '🔒', title: 'Piattaforma sicura', desc: 'Account protetti e pagamenti sicuri.' }
           ].map(f => (
             <div key={f.title} className="card" style={{ textAlign: 'center', padding: '1.5rem' }}>
